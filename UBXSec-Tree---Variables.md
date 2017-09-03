@@ -16,7 +16,7 @@ Type | Name | Description
 `double` | nu_e | Neutrino energy 
 
 
-## Per TPCObject
+## TPCObject Information
 
 Information are saved in a vector. Each entry of a vector is one TPCObject. TPCObject is basically one reconstructed object, it can be on cosmic track with its delta rays, or a neutrino-induced muon track together with other proton tracks coming out from the neutrino interaction. In an event selection, you would take one event, then loop over the TPCObjects in the vector to see if one of those is a potential neutrino candidate.
 

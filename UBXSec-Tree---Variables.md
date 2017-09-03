@@ -1,4 +1,9 @@
+This page describes the variables that are stored in the UBXSec tree.
+
+
 ## General
+
+These are general variables relative to each event.
 
 Type | Name | Description
 ------------ | ------------- | -------------
@@ -10,9 +15,10 @@ Type | Name | Description
 `int` | nupdg | Neutrino flavour (pdg code)
 `double` | nu_e | Neutrino energy 
 
+
 ## Per TPCObject
 
-Information are saved in a vector. Each entry of a vector is one TPCObject. To select the beam flash used for flash matching, use a time window of [3.2, 4.8] us. If there are more than two flashes in this window, reject the event.
+Information are saved in a vector. Each entry of a vector is one TPCObject. TPCObject is basically one reconstructed object, it can be on cosmic track with its delta rays, or a neutrino-induced muon track together with other proton tracks coming out from the neutrino interaction. In an event selection, you would take one event, then loop over the TPCObjects in the vector to see if one of those is a potential neutrino candidate.
 
 Type | Name | Description
 ------------ | ------------- | -------------

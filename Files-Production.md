@@ -4,8 +4,8 @@ MCC8.2: `/uboone/data/users/mdeltutt/ubxsec_static/ubxsec_output_mc_bnbcosmic_mc
 
 ## Most Recent Data BNBON
 
-MCC8.2: (not available)
+MCC8.2: `/uboone/data/users/mdeltutt/ubxsec_static/ubxsec_output_data_bnbon_mcc8.2.root` (POT: 4.697e+19)
 
 ## Most Recent Data EXTBNB
 
-MCC8.2: (not available)
+MCC8.2: `/uboone/data/users/mdeltutt/ubxsec_static/ubxsec_output_data_extbnb_mcc8.2.root`

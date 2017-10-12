@@ -1,6 +1,5 @@
 Welcome to the UBXSec wiki!
 
-Description of the variables in the output UBXSec tree is [here](https://github.com/marcodeltutto/UBXSec/wiki/UBXSec-Tree---Variables).
 
 The UBXSec module is suppose to be installed inside uboonecode. To use it, just clone this repository inside the uboone/ directory, and add this line to the uboone/CMakeLists.txt file: `add_subdirectory(UBXSec)`. To run, just use the following fcl files, depending on the sample you want to run over:
 * `run_ubxsec_mc.fcl` to run over MC files
@@ -53,3 +52,5 @@ std::vector<art::Ptr<recob::Track>> tracks = tracks_from_tpcobject.at(tpcobj_can
 ```
 
 Files produced are available [here](https://github.com/marcodeltutto/UBXSec/wiki/Files-Production).
+
+Description of the variables in the output UBXSec tree is [here](https://github.com/marcodeltutto/UBXSec/wiki/UBXSec-Tree---Variables).

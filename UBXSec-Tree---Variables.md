@@ -1,5 +1,6 @@
 This page describes the variables that are stored in the UBXSec tree.
 
+Please find the most up-to-date version here: [here](https://marcodeltutto.github.io/UBXSec/documentation/html/classUBXSecEvent.html)
 
 ## General
 

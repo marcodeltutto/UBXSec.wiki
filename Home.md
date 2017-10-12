@@ -1,7 +1,15 @@
 Welcome to the UBXSec wiki!
 
 
-The UBXSec module is suppose to be installed inside uboonecode. To use it, just clone this repository inside the uboone/ directory, and add this line to the uboone/CMakeLists.txt file: `add_subdirectory(UBXSec)`. To run, just use the following fcl files, depending on the sample you want to run over:
+The UBXSec module is suppose to be installed inside uboonecode. To use it, just clone this repository inside the uboone/ directory, and add this line to the uboone/CMakeLists.txt file: `add_subdirectory(UBXSec)`. 
+Please only use tagger releases. You can do this by doing:
+```
+git clone clone git@github.com:marcodeltutto/UBXSec.git
+cd UBXSec
+git checkout tags/v2.0.0
+```
+
+To run, just use the following fcl files, depending on the sample you want to run over:
 * `run_ubxsec_mc.fcl` to run over MC files
 * `run_ubxsec_data_bnbon.fcl ` to run over data BNBON files
 * `run_ubxsec_data_extbnb.fcl ` to run over data EXTBNB files

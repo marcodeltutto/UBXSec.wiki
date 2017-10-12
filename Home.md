@@ -4,7 +4,7 @@ Welcome to the UBXSec wiki!
 The UBXSec module is suppose to be installed inside uboonecode. To use it, just clone this repository inside the uboone/ directory, and add this line to the uboone/CMakeLists.txt file: `add_subdirectory(UBXSec)`. 
 Please only use tagger releases. You can do this by doing:
 ```
-git clone clone git@github.com:marcodeltutto/UBXSec.git
+git clone git@github.com:marcodeltutto/UBXSec.git
 cd UBXSec
 git checkout tags/v2.0.0
 ```

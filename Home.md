@@ -2,4 +2,54 @@ Welcome to the UBXSec wiki!
 
 Description of the variables in the output UBXSec tree is [here](https://github.com/marcodeltutto/UBXSec/wiki/UBXSec-Tree---Variables).
 
+The UBXSec module is suppose to be installed inside uboonecode. To use it, just clone this repository inside the uboone/ directory, and add this line to the uboone/CMakeLists.txt file: `add_subdirectory(UBXSec)`. To run, just use the following fcl files, depending on the sample you want to run over:
+* `run_ubxsec_mc.fcl` to run over MC files
+* `run_ubxsec_data_bnbon.fcl ` to run over data BNBON files
+* `run_ubxsec_data_extbnb.fcl ` to run over data EXTBNB files
+
+Note that this module works with MCC8 reco2 art root files provided as input.
+
+The UBXSec module will run a cosmic removal (similar but improved w.r.t. to the standard removal already present in the MCC8 files) using pandoraCosmic reconstruction, and will then run pandoraNu using only the hits that survived the removal. The pandoraNu objects produced are: recob::PFParticle, recob::Track and recob::Shower. If you want to use those in the analysis, remember to specify "pandoraNu::UBXSec" in the input tag, otherwise you may be taking the standard MCC8 objects. You can always check what data products are available by running eventdump.fcl. 
+
+The UBXSec module will also produce other data products. It will create TPCObjects, which basically represent one reconstructed object: a TPCObject can be one cosmic track with its delta rays, or a neutrino-induced muon track together with other proton tracks coming out from the neutrino interaction. UBXSec will also produce a FlashMatch data product and will associate it to every TPCObject.
+
+At the end, the event section is run and a data product called ubana::SelectionResult is placed into the art::Event. 
+In an analysis, you will most likely take this data product, and first check if this event has been selected or not, by doing:
+```
+art::Handle<std::vector<ubana::SelectionResult> > selection_h;
+e.getByLabel("UBXSec", selection_h);
+if(!selection_h.isValid()){
+  mf::LogError(__PRETTY_FUNCTION__) << "SelectionResult product not found." << std::endl;
+  throw std::exception();
+}
+std::vector<art::Ptr<ubana::SelectionResult>> selection_v;
+art::fill_ptr_vector(selection_v, selection_h);
+if (selection_v.at(0)->GetSelectionStatus()) {
+
+  // Event is selected, do stuff
+
+} else {
+  return;
+}
+```
+
+If the event is not selected, you can get the reason why the selection failed by doing 
+```
+std::string failure_reason = selection_v.at(0)->GetFailureReason();
+```
+
+If the event is selected, you can then get the associated TPCObject, that represent the candidate neutrino interaction, by doing:
+```
+art::FindManyP<ubana::TPCObject> tpcobject_from_selection(selection_h, e, "UBXSec");
+art::Ptr<ubana::TPCObject> tpcobj_candidate = tpcobject_from_selection.at(0);
+```
+from which you can get things like the neutrino reconstructed vertex, the PFParticle multiplicity, the true origin (if MC file), and others (see [here](https://marcodeltutto.github.io/UBXSec/documentation/html/classubana_1_1TPCObject.html)).
+
+If you then want the reconstructed object, you can easily get them by using their association with the TPCObject:
+```
+art::Handle<std::vector<ubana::TPCObject>> tpcobj_h;
+art::FindManyP<recob::Track> tracks_from_tpcobject(tpcobj_h, e, "TPCObjectMaker");
+std::vector<art::Ptr<recob::Track>> tracks = tracks_from_tpcobject.at(tpcobj_candidate.key());
+```
+
 Files produced are available [here](https://github.com/marcodeltutto/UBXSec/wiki/Files-Production).

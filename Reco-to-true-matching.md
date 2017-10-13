@@ -14,5 +14,16 @@ if (mcghosts.size() > 0) {
   // The match exists, get the mcparticle
   art::Ptr<simb::MCParticle> mcpar = mcpar_from_mcghost.at(mcghosts[0].key()).at(0);
 }
+```
 
+You can then check the origin of the MCP (for example to see if it's a GENIE simulated one), by doing:
+```
+::art::ServiceHandle<cheat::BackTracker> bt;
+
+const auto mc_truth = bt->TrackIDToMCTruth(mcpar->TrackId()); 
+if (mc_truth) {
+  if (mc_truth->Origin() == simb::kBeamNeutrino) {
+    std::cout << "Neutrino Origin" << std::endl;
+  }
+}
 ```

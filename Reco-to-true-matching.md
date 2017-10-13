@@ -1,7 +1,7 @@
 The matching between reconstructed and simulated objets is done by the module `RecoTrueMatcher_module.cc`. The matching is done exclusively between reconstructed PFParticles (PFP) and simulated MCParticles (MCP). Once the module finds a match for an MCP, it created an MCGhost and places it into the art::Event. The MCGhost has one association with the MCP, and one with the matched PFP. In analysis, given an PFP (here called pfp), you can then retrieve the matched MCP by doing:
 
 ```
-art::Handle<std::vector<ubana::MCGhost> > ghost_h;
+art::Handle<std::vector<ubana::MCGhost>> ghost_h;
 e.getByLabel(_mc_ghost_producer,ghost_h);
 if(!ghost_h.isValid()){
   throw std::exception();

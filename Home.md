@@ -6,7 +6,7 @@ Please only use tagged releases. You can do this by doing:
 ```
 git clone git@github.com:marcodeltutto/UBXSec.git
 cd UBXSec
-git checkout tags/v2.0.1
+git checkout tags/v2.0.2
 ```
 
 To run, just use the following fcl files, depending on the sample you want to run over:

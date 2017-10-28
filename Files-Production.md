@@ -7,6 +7,10 @@ MCC8.3 (v1.0.2): `/uboone/data/users/mdeltutt/ubxsec_static/mcc8.3_v2.0.1/ubxsec
 MCC8.3 (v2.0.1): 
 `/uboone/data/users/mdeltutt/ubxsec_static/mcc8.3_v2.0.1/ubxsec_output_intimecosmic_mcc8.3_v2.0.1.root`
 
+### MCC8.3 - v2.0.1
+art-root: `/pnfs/uboone/scratch/users/mdeltutt/v06_26_01_07/ubxsec_v2.0.2_mc_bnbcosmic/*`
+ana: `/uboone/data/users/mdeltutt/ubxsec_static/mcc8.3_v2.0.2/ubxsec_output_mc_bnbcosmic_mcc8.3_v2.0.2.root`
+
 ## MC InTime Cosmics
 
 MCC8.3 (v2.0.1): 

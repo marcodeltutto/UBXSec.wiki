@@ -10,7 +10,7 @@ git checkout tags/v2.0.4
 ```
 
 To run, just use the following fcl files, depending on the sample you want to run over:
-* `run_ubxsec_mc.fcl` to run over MC files
+* `run_ubxsec_mc_bnbcosmic.fcl` to run over MC files
 * `run_ubxsec_data_bnbon.fcl ` to run over data BNBON files
 * `run_ubxsec_data_extbnb.fcl ` to run over data EXTBNB files
 

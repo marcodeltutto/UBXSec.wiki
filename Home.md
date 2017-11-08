@@ -59,6 +59,39 @@ art::FindManyP<recob::Track> tracks_from_tpcobject(tpcobj_h, e, "TPCObjectMaker"
 std::vector<art::Ptr<recob::Track>> tracks = tracks_from_tpcobject.at(tpcobj_candidate.key());
 ```
 
+To get the PFParticles: 
+```
+art::Handle<std::vector<ubana::TPCObject>> tpcobj_h;
+art::FindManyP<recob::PFParticle> pfps_from_tpcobject(tpcobj_h, e, "TPCObjectMaker");
+std::vector<art::Ptr<recob::PFParticle>> pfps = pfps_from_tpcobject.at(tpcobj_candidate.key());
+```
+
+To get the MCGhost
+```
+art::Handle<std::vector<ubana::MCGhost> > ghost_h;
+e.getByLabel(_mc_ghost_producer,ghost_h);
+if(!ghost_h.isValid()){
+  std::cout << "[UBXSec] MCGhost product " << _mc_ghost_producer << " not found..." << std::endl;
+}
+// Get the pfp handle first
+art::FindManyP<ubana::MCGhost>   mcghost_from_pfp   (pfp_h,   e, _mc_ghost_producer);
+art::FindManyP<simb::MCParticle> mcpar_from_mcghost (ghost_h, e, _mc_ghost_producer); 
+```
+
+For example, to get the true type of the first PFParticle in the TPCObject:
+```
+auto mcghosts = mcghost_from_pfp.at(pfps.at(0).key());
+if (mcghosts.size() == 0) continue;
+auto mcps = mcpar_from_mcghost.at(mcghosts.at(0).key());
+art::Ptr<simb::MCParticle> the_mcparticle = mcps.at(0);
+const auto mc_truth = bt->TrackIDToMCTruth(mcpar->TrackId());
+if (mc_truth->Origin() == simb::kBeamNeutrino 
+    && mcpar->PdgCode() == 13 && mcpar->Mother() == 0) {
+  // The muon!
+}
+```
+
+
 Files produced are available [here](https://github.com/marcodeltutto/UBXSec/wiki/Files-Production).
 
 Description of the variables in the output UBXSec tree is [here](https://github.com/marcodeltutto/UBXSec/wiki/UBXSec-Tree---Variables).

@@ -48,7 +48,7 @@ std::string failure_reason = selection_v.at(0)->GetFailureReason();
 If the event is selected, you can then get the associated TPCObject, that represent the candidate neutrino interaction, by doing:
 ```
 art::FindManyP<ubana::TPCObject> tpcobject_from_selection(selection_h, e, "UBXSec");
-art::Ptr<ubana::TPCObject> tpcobj_candidate = tpcobject_from_selection.at(0);
+art::Ptr<ubana::TPCObject> tpcobj_candidate = tpcobject_from_selection.at(0).at(0);
 ```
 from which you can get things like the neutrino reconstructed vertex, the PFParticle multiplicity, the true origin (if MC file), and others (see [here](https://marcodeltutto.github.io/UBXSec/documentation/html/classubana_1_1TPCObject.html)).
 

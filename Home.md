@@ -9,6 +9,8 @@ cd UBXSec
 git checkout tags/v2.0.4
 ```
 
+The module works together with the MCC8.3 and MCC8.4 versions of uboonecode (specifically v06_26_01_07 and v06_26_01_08). 
+
 To run, just use the following fcl files, depending on the sample you want to run over:
 * `run_ubxsec_mc_bnbcosmic.fcl` to run over MC files
 * `run_ubxsec_data_bnbon.fcl ` to run over data BNBON files

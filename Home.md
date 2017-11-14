@@ -9,6 +9,8 @@ cd UBXSec
 git checkout tags/v2.0.4
 ```
 
+(If that doesn't work use `https://github.com/marcodeltutto/UBXSec.git`)
+
 The module works together with the MCC8.3 and MCC8.4 versions of uboonecode (specifically v06_26_01_07 and v06_26_01_08). 
 
 To run, just use the following fcl files, depending on the sample you want to run over:
@@ -29,7 +31,7 @@ art::Handle<std::vector<ubana::SelectionResult> > selection_h;
 e.getByLabel("UBXSec", selection_h);
 if(!selection_h.isValid()){
   mf::LogError(__PRETTY_FUNCTION__) << "SelectionResult product not found." << std::endl;
-  throw std::exception();
+  throw cet::exception();
 }
 std::vector<art::Ptr<ubana::SelectionResult>> selection_v;
 art::fill_ptr_vector(selection_v, selection_h);
@@ -64,18 +66,30 @@ std::vector<art::Ptr<recob::Track>> tracks = tracks_from_tpcobject.at(tpcobj_can
 To get the PFParticles: 
 ```
 art::Handle<std::vector<ubana::TPCObject>> tpcobj_h;
+e.getByLabel("TPCObjectMaker", tpcobj_h);
 art::FindManyP<recob::PFParticle> pfps_from_tpcobject(tpcobj_h, e, "TPCObjectMaker");
 std::vector<art::Ptr<recob::PFParticle>> pfps = pfps_from_tpcobject.at(tpcobj_candidate.key());
 ```
 
 To get the MCGhost
 ```
+// Get MCGhots from the event
 art::Handle<std::vector<ubana::MCGhost> > ghost_h;
-e.getByLabel(_mc_ghost_producer,ghost_h);
+e.getByLabel("RecoTrueMatcher",ghost_h);
 if(!ghost_h.isValid()){
-  std::cout << "[UBXSec] MCGhost product " << _mc_ghost_producer << " not found..." << std::endl;
+  mf::LogError(__PRETTY_FUNCTION__) << "MCGhost product not found." << std::endl;
+  throw cet::exception();
 }
-// Get the pfp handle first
+
+// Also get PFParticles (if you haven't already done that)
+art::Handle<std::vector<recob::PFParticle> > pfp_h;
+e.getByLabel("pandoraNu::UBXSec",pfp_h);
+if(!ghost_h.isValid()){
+  mf::LogError(__PRETTY_FUNCTION__) << "MCGhost product not found." << std::endl;
+  throw cet::exception();
+}
+
+// Finally get the associations pfp<->ghost and mcp<->ghost
 art::FindManyP<ubana::MCGhost>   mcghost_from_pfp   (pfp_h,   e, _mc_ghost_producer);
 art::FindManyP<simb::MCParticle> mcpar_from_mcghost (ghost_h, e, _mc_ghost_producer); 
 ```
@@ -86,6 +100,7 @@ auto mcghosts = mcghost_from_pfp.at(pfps.at(0).key());
 if (mcghosts.size() == 0) continue;
 auto mcps = mcpar_from_mcghost.at(mcghosts.at(0).key());
 art::Ptr<simb::MCParticle> the_mcparticle = mcps.at(0);
+::art::ServiceHandle<cheat::BackTracker> bt;
 const auto mc_truth = bt->TrackIDToMCTruth(mcpar->TrackId());
 if (mc_truth->Origin() == simb::kBeamNeutrino 
     && mcpar->PdgCode() == 13 && mcpar->Mother() == 0) {

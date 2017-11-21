@@ -56,9 +56,14 @@ art::Ptr<ubana::TPCObject> tpcobj_candidate = tpcobject_from_selection.at(0).at(
 ```
 from which you can get things like the neutrino reconstructed vertex, the PFParticle multiplicity, the true origin (if MC file), and others (see [here](https://marcodeltutto.github.io/UBXSec/documentation/html/classubana_1_1TPCObject.html)).
 
-If you then want the reconstructed object, you can easily get them by using their association with the TPCObject:
+If you then want the reconstructed object, you can easily get them by using their association with the TPCObject.
+First get the TPCObject handler:
 ```
 art::Handle<std::vector<ubana::TPCObject>> tpcobj_h;
+e.getByLabel("TPCObjectMaker", tpcobj_h);
+
+Then you can get the tracks:
+```
 art::FindManyP<recob::Track> tracks_from_tpcobject(tpcobj_h, e, "TPCObjectMaker");
 std::vector<art::Ptr<recob::Track>> tracks = tracks_from_tpcobject.at(tpcobj_candidate.key());
 ```

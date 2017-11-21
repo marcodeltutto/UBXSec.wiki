@@ -61,6 +61,7 @@ First get the TPCObject handler:
 ```
 art::Handle<std::vector<ubana::TPCObject>> tpcobj_h;
 e.getByLabel("TPCObjectMaker", tpcobj_h);
+```
 
 Then you can get the tracks:
 ```

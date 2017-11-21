@@ -68,11 +68,8 @@ Then you can get the tracks:
 art::FindManyP<recob::Track> tracks_from_tpcobject(tpcobj_h, e, "TPCObjectMaker");
 std::vector<art::Ptr<recob::Track>> tracks = tracks_from_tpcobject.at(tpcobj_candidate.key());
 ```
-
-To get the PFParticles: 
+and the PFParticles: 
 ```
-art::Handle<std::vector<ubana::TPCObject>> tpcobj_h;
-e.getByLabel("TPCObjectMaker", tpcobj_h);
 art::FindManyP<recob::PFParticle> pfps_from_tpcobject(tpcobj_h, e, "TPCObjectMaker");
 std::vector<art::Ptr<recob::PFParticle>> pfps = pfps_from_tpcobject.at(tpcobj_candidate.key());
 ```

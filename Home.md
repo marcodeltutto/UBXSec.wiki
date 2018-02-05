@@ -6,12 +6,12 @@ Please only use tagged releases. You can do this by doing:
 ```
 git clone --recursive git@github.com:marcodeltutto/UBXSec.git
 cd UBXSec
-git checkout tags/v2.0.4
+git checkout tags/v3.0.1
 ```
 
 (If that doesn't work use `https://github.com/marcodeltutto/UBXSec.git`)
 
-The module works together with the MCC8.3 and MCC8.4 versions of uboonecode (specifically v06_26_01_07 and v06_26_01_08). 
+The module works together with the MCC8.6 versions of uboonecode (specifically v06_26_01_10). 
 
 To run, just use the following fcl files, depending on the sample you want to run over:
 * `run_ubxsec_mc_bnbcosmic.fcl` to run over MC files
